@@ -27,6 +27,7 @@ To audit and monitor cloud activity in AWS using AWS CloudTrail by viewing and a
 4. Select AWS CloudTrail.
 
 ### Screenshot: AWS CloudTrail Dashboard
+<img width="1522" height="731" alt="image" src="https://github.com/user-attachments/assets/b9c7349d-af01-4603-8a10-820c5a621064" />
 
 ## STEP 2: OPEN EVENT HISTORY
 
@@ -43,7 +44,8 @@ The Event History page may display the following information:
 - Resource Type
 - Resource Name
 
-**Screenshot 2: CloudTrail Event History**
+### Screenshot: CloudTrail Event History
+<img width="1520" height="861" alt="image" src="https://github.com/user-attachments/assets/1e44f923-ead2-477d-b7ef-134a6efaaab6" />
 
 ---
 
@@ -65,13 +67,13 @@ Record the following information:
 
 | Parameter | Observation |
 |---|---|
-| Event Time | __________ |
-| User Name | __________ |
+| Event Time | December 05, 2026, 09:21:19 (UTC+05:30) |
+| User Name | root |
 | Event Name | CreateBucket |
 | Event Source | s3.amazonaws.com |
-| AWS Region | __________ |
-| Read-only | __________ |
-| Error Code | __________ |
+| AWS Region | us-east-1 |
+| Read-only | false |
+| Error Code | - |
 | Activity | S3 Bucket Creation |
 
 ### MEANING OF IMPORTANT FIELDS
@@ -86,7 +88,8 @@ Record the following information:
 | Read-only | Indicates whether the event was only a read operation or involved a change |
 | Error Code | Indicates whether an error occurred |
 
-**Screenshot 3: CreateBucket Event Details**
+### Screenshot: CreateBucket Event Details
+<img width="1520" height="862" alt="image" src="https://github.com/user-attachments/assets/b5fadfc5-05da-4671-99ad-0069618d6264" />
 
 ---
 
@@ -109,16 +112,17 @@ Record the following information:
 
 | Parameter | Observation |
 |---|---|
-| Event Time | __________ |
-| User Name | __________ |
+| Event Time | December 05, 2026, 09:18:31 (UTC+05:30) |
+| User Name | - |
 | Event Name | AutomatedDefaultVpcCreation |
 | Event Source | ec2.amazonaws.com |
-| AWS Region | __________ |
-| Read-only | __________ |
-| Error Code | __________ |
+| AWS Region | us-east-1 |
+| Read-only | false |
+| Error Code | - |
 | Activity | Automated Default VPC Creation |
 
-**Screenshot 4: Second CloudTrail Event Details**
+### Screenshot: Second CloudTrail Event Details
+<img width="1521" height="862" alt="image" src="https://github.com/user-attachments/assets/f7cbefdd-b717-48fa-a6ce-96237da66fe5" />
 
 ---
 
@@ -130,11 +134,52 @@ Compare the two CloudTrail events.
 
 | Parameter | Event 1 | Event 2 |
 |---|---|---|
-| Event Time | __________ | __________ |
-| User Name | __________ | __________ |
+| Event Time | December 05, 2026, 09:21:19 (UTC+05:30) | December 05, 2026, 09:18:31 (UTC+05:30) |
+| User Name | root | - |
 | Event Name | CreateBucket | AutomatedDefaultVpcCreation |
 | Event Source | s3.amazonaws.com | ec2.amazonaws.com |
-| AWS Region | __________ | __________ |
-| Read-only | __________ | __________ |
-| Error Code | __________ | __________ |
+| AWS Region | us-east-1 | us-east-1 |
+| Read-only | false | false |
+| Error Code | - | - |
 | Activity | S3 Bucket Creation | Automated VPC Creation |
+
+# PART E — SECURITY AUDIT ANALYSIS
+
+## STEP 8: IDENTIFY WHO, WHAT, WHEN AND WHERE
+
+For each event, identify the following information:
+
+**WHO?**
+
+Who or which identity performed/generated the activity?
+
+**WHAT?**
+
+What AWS operation was performed?
+
+**WHEN?**
+
+At what date and time did the activity occur?
+
+**WHERE?**
+
+In which AWS Region did the activity take place?
+
+**RESULT?**
+
+Was the operation successful or did it generate an error?
+
+## STEP 9: PREPARE THE FINAL AUDIT TABLE
+
+Prepare the final audit table using the actual observations.
+
+| Event Time | User | Event Name | Service | Region | Read-only | Result | Activity |
+|---|---|---|---|---|---|---|---|
+| December 05, 2026, 09:21:19 (UTC+05:30) | root | CreateBucket | Amazon S3 | us-east-1 | false | successful | S3 Bucket Creation |
+| December 05, 2026, 09:18:31 (UTC+05:30) | - | AutomatedDefaultVpcCreation | Amazon EC2 | us-east-1 | false | successful | Automated VPC Creation |
+
+---
+
+# RESULT
+
+The cloud activities in AWS were successfully audited using AWS CloudTrail Event History. Different AWS events were examined based on event time, user identity, event name, event source, AWS Region, read-only status, and error status. The experiment demonstrated how AWS CloudTrail provides an audit trail for monitoring, accountability, and investigation of cloud activities.
